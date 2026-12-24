@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>A house made of slats</title>
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="498">
+      <stop offset="0" stop-color="#4DB0F7"/>
+      <stop offset="1" stop-color="#1C69C9"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#blue)" shape-rendering="geometricPrecision">
+    <path d="M256 14 Q269 14 279 23 L498 208 Q518 230 490 232 H22 Q-6 230 14 208 L233 23 Q243 14 256 14 Z"/>
+    <rect x="72" y="252" width="368" height="50" rx="11"/><rect x="72" y="317" width="368" height="50" rx="11"/><rect x="72" y="382" width="368" height="50" rx="11"/><rect x="72" y="447" width="368" height="50" rx="11"/>
+  </g>
+</svg>

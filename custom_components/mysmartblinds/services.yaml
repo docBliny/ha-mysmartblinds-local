@@ -1,0 +1,67 @@
+get_schedule:
+  target:
+    entity:
+      integration: mysmartblinds
+      domain: cover
+  fields:
+    refresh:
+      default: false
+      selector:
+        boolean:
+
+set_schedule:
+  target:
+    entity:
+      integration: mysmartblinds
+      domain: cover
+  fields:
+    events:
+      required: true
+      example: '[{"time": "07:30", "tilt_position": 50}, {"time": "17:00", "tilt_position": 0}]'
+      selector:
+        object:
+          multiple: true
+          label_field: time
+          description_field: tilt_position
+          translation_key: schedule_event
+          fields:
+            time:
+              required: true
+              selector:
+                time:
+            days:
+              selector:
+                select:
+                  multiple: true
+                  translation_key: weekday
+                  options:
+                    - monday
+                    - tuesday
+                    - wednesday
+                    - thursday
+                    - friday
+                    - saturday
+                    - sunday
+            tilt_position:
+              required: true
+              selector:
+                number:
+                  min: 0
+                  max: 100
+                  unit_of_measurement: "%"
+            follow_sun:
+              selector:
+                boolean:
+            gradual:
+              selector:
+                boolean:
+            enabled:
+              default: true
+              selector:
+                boolean:
+
+clear_schedule:
+  target:
+    entity:
+      integration: mysmartblinds
+      domain: cover

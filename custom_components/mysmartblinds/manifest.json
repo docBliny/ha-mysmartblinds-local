@@ -1,0 +1,24 @@
+{
+  "domain": "mysmartblinds",
+  "name": "MySmartBlinds Local",
+  "bluetooth": [
+    {
+      "local_name": "SmartBlind_DFU"
+    },
+    {
+      "service_uuid": "00001400-1212-efde-1600-785feabcd123"
+    }
+  ],
+  "categories": ["blinds_curtains"],
+  "codeowners": ["@docBliny"],
+  "config_flow": true,
+  "connectivity": ["bluetooth"],
+  "dependencies": ["bluetooth_adapters", "file_upload"],
+  "documentation": "https://github.com/docBliny/ha-mysmartblinds-local",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/docBliny/ha-mysmartblinds-local/issues",
+  "loggers": ["custom_components.mysmartblinds"],
+  "requirements": [],
+  "version": "0.7.0"
+}

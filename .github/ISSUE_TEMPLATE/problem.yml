@@ -1,0 +1,51 @@
+name: Something does not work
+description: Report a problem with the integration
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at the [troubleshooting table](https://github.com/docBliny/ha-mysmartblinds-local#troubleshooting) first.
+
+        **Never attach a backup of the MySmartBlinds app, and never post the key of a blind.** Whoever has them can control your blinds, and issues are public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the steps, the time, and any message that Home Assistant showed.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Of the integration and of Home Assistant
+      placeholder: MySmartBlinds Local 0.7.0, Home Assistant 2026.12.3
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How does Home Assistant reach the blind?
+      multiple: true
+      options:
+        - ESPHome Bluetooth proxy
+        - Bluetooth adapter of the Home Assistant machine
+        - I do not know
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Open the blind under Settings > Devices & services > MySmartBlinds Local, choose Download diagnostics,
+        and drag the file into this field. It contains no keys, addresses, names
+        or coordinates. Home Assistant adds details of your system, including your time zone and a list of
+        your custom integrations.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Lines about mysmartblinds from Settings > System > Logs. Remove anything private.
+      render: text

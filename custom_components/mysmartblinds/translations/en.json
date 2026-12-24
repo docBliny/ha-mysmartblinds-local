@@ -1,0 +1,569 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add blinds",
+        "description": "Each blind is protected by a key. A new blind, or one that you reset, gets one when you pair it. A blind that you already use with the MySmartBlinds app needs the key that it gave to the app.",
+        "menu_options": {
+          "pair": "Pair a new or reset blind",
+          "import_backup": "Import a backup of the MySmartBlinds app",
+          "manual": "Enter an address and key",
+          "reset_help": "I have lost the key of a blind"
+        }
+      },
+      "import_backup": {
+        "title": "Import keys",
+        "description": "This adds the blinds that you already use with the app, without a reset.\n\n1. In the MySmartBlinds app, open the help and choose **Move or Back Up Your Data**.\n2. Save the backup where you can reach it from here.\n3. Upload the file.\n\nHome Assistant uses only the names, addresses and keys in it, and does not keep the file. Anyone who has the file can control your blinds, so keep it private.",
+        "data": {
+          "backup": "Backup file"
+        },
+        "data_description": {
+          "backup": "Its name ends in `.json`. You choose which blinds to add in the next step."
+        }
+      },
+      "select": {
+        "title": "Choose blinds",
+        "description": "Home Assistant will connect to each blind once to check its key. The blinds will not move. Close the MySmartBlinds app and stop any other software that controls the blinds first, because a blind accepts one connection at a time.",
+        "data": {
+          "blinds": "Blinds to add",
+          "close_direction": "When closing, turn the room-side edge of the slats"
+        },
+        "data_description": {
+          "close_direction": "This applies to all selected blinds. You can change it for each blind later."
+        }
+      },
+      "manual": {
+        "title": "Add a blind",
+        "description": "Home Assistant will connect once to check the key. The blind will not move.",
+        "data": {
+          "name": "Name",
+          "address": "Bluetooth address",
+          "key": "Key",
+          "close_direction": "When closing, turn the room-side edge of the slats"
+        },
+        "data_description": {
+          "address": "For example, 11:22:33:AA:BB:CC.",
+          "key": "12 hexadecimal digits, or the encoded form used by the app. You can leave this empty if you paired this blind with Home Assistant, or removed it from there earlier."
+        }
+      },
+      "discovered": {
+        "title": "Add a discovered blind",
+        "description": "Found a blind with the address {address}. To add several blinds whose keys you have, cancel this and choose Add integration instead.",
+        "menu_options": {
+          "pair": "Pair it, because it is new or was reset",
+          "enter_key": "Enter its key",
+          "reset_help": "I do not have its key"
+        }
+      },
+      "known_key_rejected": {
+        "title": "The saved key does not work",
+        "description": "Home Assistant remembered a key of this blind, but the blind did not accept it. It was probably reset or set up again elsewhere, for example with the app.",
+        "menu_options": {
+          "enter_key": "Enter its new key",
+          "reset_help": "I do not have its key"
+        }
+      },
+      "enter_key": {
+        "title": "Add a discovered blind",
+        "description": "The blind has the address {address}. Home Assistant will connect once to check the key. The blind will not move.\n\nIf you have a backup of the MySmartBlinds app, close this, choose **Add integration > MySmartBlinds Local** and import it. That adds all your blinds at once.",
+        "data": {
+          "name": "Name",
+          "key": "Key",
+          "close_direction": "When closing, turn the room-side edge of the slats"
+        },
+        "data_description": {
+          "key": "12 hexadecimal digits, or the encoded form used by the app. You can leave this empty if you paired this blind with Home Assistant, or removed it from there earlier."
+        }
+      },
+      "new_blind": {
+        "title": "Is this your blind?",
+        "description": "The cord of a blind with the address {address} was pulled. Its signal strength is {rssi} dBm, and closer to 0 is stronger.\n\nWhen you continue, Home Assistant pairs with it. After that, the MySmartBlinds app cannot use it any more. Leave its batteries connected until this is finished.",
+        "data": {
+          "name": "Name",
+          "close_direction": "When closing, turn the room-side edge of the slats",
+          "other_blind": "This is not my blind, so keep waiting"
+        }
+      },
+      "pair_retry": {
+        "title": "That did not work",
+        "description": "Submit to try again.",
+        "data": {
+          "has_key": "I have its key after all"
+        }
+      },
+      "reset_help": {
+        "title": "Reset the blind",
+        "description": "Resetting deletes the key, the calibration, the schedule and the energy savings of the blind. You have to calibrate it again afterwards. If you still have the key somewhere, for example in a backup of the app, use that instead.\n\nIf the blind has already been reset, just submit. Otherwise:\n\n1. Switch the blind off, or disconnect its batteries.\n2. Pull the cord and hold it.\n3. Switch the blind on while you hold the cord.\n4. After about 5 seconds, its light starts to blink slowly. Let go of the cord right then. If you hold it for 5 more seconds, nothing is reset.\n5. The light blinks quickly to confirm the reset.",
+        "data": {
+          "has_key": "I have its key after all"
+        }
+      },
+      "reset_new": {
+        "title": "Reset the blind",
+        "description": "Resetting deletes the key, the calibration, the schedule and the energy savings of the blind. You have to calibrate it again afterwards. If you still have the key somewhere, for example in a backup of the app, use that instead.\n\n**Submit before you start.** Home Assistant then shows the steps, and waits for the signal that the blind sends right after its reset.",
+        "data": {
+          "has_key": "I have its key after all"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New key for {name}",
+        "description": "{name} no longer accepts its key. It may have been reset or set up again elsewhere.",
+        "menu_options": {
+          "new_key_backup": "Upload a new backup of the app",
+          "new_key": "Enter the new key",
+          "reset_help": "Reset it and pair it again"
+        }
+      },
+      "reconfigure": {
+        "title": "Replace the key of {name}",
+        "description": "How do you want to do this?",
+        "menu_options": {
+          "new_key_backup": "Upload a backup of the app",
+          "new_key": "Enter a key",
+          "reset_help": "Reset the blind and pair it again"
+        }
+      },
+      "new_key_backup": {
+        "title": "New key for {name}",
+        "description": "If you paired the blind with the MySmartBlinds app, the app knows its new key. Open the help of the app, choose **Move or Back Up Your Data**, and upload the new file here. An older backup has the old key.\n\nHome Assistant connects to check the key, which can take up to two minutes. The blind will not move.",
+        "data": {
+          "backup": "Backup file"
+        },
+        "data_description": {
+          "backup": "Its name ends in `.json`. Only the key of this blind is used."
+        }
+      },
+      "new_key": {
+        "title": "New key for {name}",
+        "description": "Home Assistant connects to check the new key, which can take up to two minutes. The blind will not move.",
+        "data": {
+          "key": "Key"
+        },
+        "data_description": {
+          "key": "12 hexadecimal digits, or the encoded form used by the app."
+        }
+      }
+    },
+    "progress": {
+      "connect": "Connecting to {count} blinds to check their keys. This takes a few seconds for each blind, or up to two minutes if one does not answer.",
+      "wait_for_pull": "Pull the cord of the blind once, briefly, and let go.\n\nIf nothing happens within 10 seconds, pull it once more. Two or three quick pulls do not count. Only a blind that is new or was reset answers.\n\nThe slats may move.",
+      "wait_for_reset": "1. Switch the blind off, or disconnect its batteries.\n2. Pull the cord and hold it.\n3. Switch the blind on while you hold the cord.\n4. After about 5 seconds, its light starts to blink slowly. Let go of the cord right then. If you hold it for 5 more seconds, nothing is reset.\n5. The light blinks quickly to confirm the reset.\n\nHome Assistant then goes on by itself. If nothing happens within 15 seconds, or if the blind had already been reset, pull its cord once, briefly.",
+      "pairing": "Pairing with {name}. This usually takes about 20 seconds, or up to three minutes with a weak signal. Leave the batteries connected."
+    },
+    "error": {
+      "being_calibrated": "This blind is being calibrated at the moment. Finish that first.",
+      "invalid_address": "This is not a Bluetooth address.",
+      "invalid_key": "This is not a key. It has 12 hexadecimal digits, or 8 characters in the app's encoding.",
+      "key_not_saved": "Home Assistant could not save the new key, so the blind was not paired. Check whether its disk is full. The Home Assistant log has the details.",
+      "key_rejected": "The blind did not accept this key.",
+      "no_blinds_found": "This backup contains no blinds with a key. Check that the app shows your blinds, and make a new backup.",
+      "no_pull": "No blind has reported that its cord was pulled. Make sure that the blind is charged, in range, and new or reset. A Bluetooth adapter or proxy that only scans passively cannot notice this.\n\nIf Home Assistant has paired this blind before, do not reset it. It is shown as discovered under Settings > Devices & services, and Home Assistant still knows its key.",
+      "not_a_backup": "This is not a backup of the MySmartBlinds app. Choose the file that ends in `.json`.",
+      "not_in_backup": "This backup does not contain this blind.",
+      "upload_failed": "The file did not arrive. Upload it again.",
+      "none_selected": "Choose at least one blind.",
+      "still_paired": "The blind still has a key that Home Assistant does not know, so it has not been reset. Try the steps below once more.",
+      "unknown": "Something unexpected went wrong. The Home Assistant log has the details.",
+      "unreachable": "The blind did not answer. Make sure that it is charged and in range, and that neither the app nor other software is connected to it.",
+      "was_reset": "The blind has no key any more, because it was reset. Submit to pair it again."
+    },
+    "abort": {
+      "already_configured": "This has already been added.",
+      "already_in_progress": "This is already being added.",
+      "being_calibrated": "This blind is being calibrated at the moment. Finish that first.",
+      "entry_removed": "This blind has been removed.",
+      "import_finished": "Finished.\n\n**Added:** {added}\n\n**Did not answer:** {unreachable}\n\n**Key not accepted:** {rejected}\n\n**Reset, so pair them instead:** {reset}\n\nIf a blind did not answer, import the same file again later. Blinds that were already added are skipped.\n\nIf a key was not accepted, the backup is older than the key. Make a new backup in the app.",
+      "no_bluetooth": "Home Assistant has no Bluetooth adapter or proxy that can connect to blinds.",
+      "paired_again": "{name} is connected to Home Assistant again.",
+      "reauth_successful": "The new key works, and the blind is connected again.",
+      "reconfigure_successful": "The new key works, and the blind is connected again.",
+      "paired_not_calibrated": "{name} is connected to Home Assistant again. It cannot move until you calibrate it. Home Assistant asks for that under Settings > Repairs."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure the blind",
+        "menu_options": {
+          "settings": "What Open and Close do",
+          "calibrate": "Calibrate the blind"
+        }
+      },
+      "settings": {
+        "title": "What Open and Close do",
+        "data": {
+          "open_position": "Position when open",
+          "close_direction": "When closing, turn the room-side edge of the slats"
+        },
+        "data_description": {
+          "open_position": "50% is horizontal. The slats are closed at both 0% and 100%."
+        }
+      },
+      "calibrate": {
+        "title": "Calibrate {name}",
+        "description": "This teaches the blind where its slats are closed and where they are open. It takes a few minutes. Lower the blind completely, and stand where you can see the slats.\n\nWhile you do this, automations and the app cannot move the blind.",
+        "menu_options": {
+          "adjust": "Correct the saved positions",
+          "recalibrate": "Set all positions"
+        }
+      },
+      "closed_up": {
+        "title": "Closed upwards",
+        "description": "Turn the slats until they are closed with the room-side edge up. Stop as soon as they are closed, because the motor does not stop by itself. Then save.\n\nThe edge means the one that faces the room.",
+        "menu_options": {
+          "up_a_lot": "Turn the edge up",
+          "up_a_little": "Turn the edge up a little",
+          "down_a_little": "Turn the edge down a little",
+          "down_a_lot": "Turn the edge down",
+          "save_closed_up": "Save: closed upwards",
+          "wrong_way": "The slats turn the wrong way"
+        }
+      },
+      "closed_down": {
+        "title": "Closed downwards",
+        "description": "Now turn the slats until they are closed with the room-side edge down. Stop as soon as they are closed. Then save.\n\nIf you are setting all positions, please finish this step. The blind cannot move by itself until then.\n\nThe edge means the one that faces the room.",
+        "menu_options": {
+          "up_a_lot": "Turn the edge up",
+          "up_a_little": "Turn the edge up a little",
+          "down_a_little": "Turn the edge down a little",
+          "down_a_lot": "Turn the edge down",
+          "save_closed_down": "Save: closed downwards"
+        }
+      },
+      "slats_open": {
+        "title": "Open",
+        "description": "The slats should be open now. If you want, turn them a bit. Then save.\n\nThe edge means the one that faces the room.",
+        "menu_options": {
+          "up_a_lot": "Turn the edge up",
+          "up_a_little": "Turn the edge up a little",
+          "down_a_little": "Turn the edge down a little",
+          "down_a_lot": "Turn the edge down",
+          "save_slats_open": "Save: open"
+        }
+      },
+      "check": {
+        "title": "Check the positions",
+        "description": "Try each position. If they are right, finish.",
+        "menu_options": {
+          "test_closed_up": "Close upwards",
+          "test_open": "Open",
+          "test_closed_down": "Close downwards",
+          "adjust_again": "Correct the positions",
+          "finish": "Finish"
+        }
+      },
+      "check_direction": {
+        "title": "Which way are the slats closed?",
+        "description": "The motor turned the other way than expected. Look at the slats. The edge that faces the room should be down now.",
+        "menu_options": {
+          "direction_right": "It is down",
+          "direction_wrong": "It is up, so start over"
+        }
+      },
+      "not_moved": {
+        "title": "The slats have not moved",
+        "description": "The slats are still in the position that you saved before. Turn them the other way first.",
+        "menu_options": {
+          "go_on": "Continue"
+        }
+      },
+      "moved_by_itself": {
+        "title": "The blind has moved",
+        "description": "Someone pulled the cord, or the blind followed its schedule. Check the position again before you save it.",
+        "menu_options": {
+          "go_on": "Continue"
+        }
+      },
+      "started_over": {
+        "title": "Set all positions again",
+        "description": "The blind has its two closed positions the wrong way round. So all positions have to be set again. The old ones remain until you save the first one.\n\nThe buttons for up and down have been swapped. If the slats now turn the wrong way, choose that in the next step.",
+        "menu_options": {
+          "go_on": "Continue"
+        }
+      },
+      "not_reached": {
+        "title": "The blind did not get there",
+        "description": "The blind stopped before it reached the position. Something may be in the way. Try again, or correct the positions.",
+        "menu_options": {
+          "go_on": "Continue"
+        }
+      },
+      "interrupted": {
+        "title": "Not connected",
+        "description": "There is no connection to the blind. Either the signal is weak, or nothing was pressed for two minutes. The positions that you saved are kept. The slats may have moved meanwhile, so look at them again before you save.\n\nMake sure that neither the app nor other software is connected to the blind.",
+        "menu_options": {
+          "resume": "Connect and continue",
+          "stop_calibration": "Stop"
+        }
+      }
+    },
+    "progress": {
+      "connect": "Connecting to the blind. This can take up to two minutes if the signal is weak."
+    },
+    "abort": {
+      "battery_low": "The battery is too low for the calibration. Charge the blind to at least 20% first.",
+      "calibrated": "The blind is calibrated.",
+      "calibration_ended": "This calibration has ended, because the blind was reloaded or someone has started another calibration.",
+      "calibration_stopped": "The calibration was stopped. The positions that you saved are in use.",
+      "key_rejected": "The blind no longer accepts its key. Home Assistant asks for a new one under Settings > Devices & services.",
+      "not_finished": "The calibration is not finished, and the blind cannot move until it is. You can start it again under Configure or Settings > Repairs.",
+      "not_loaded": "This blind is not loaded at the moment. Try again later.",
+      "not_supported": "This blind has an older version that cannot be calibrated.",
+      "other_calibration": "{name} is being calibrated at the moment. Finish that first. If that dialog is gone, wait for two minutes.",
+      "unknown": "Something unexpected went wrong. The Home Assistant log has the details.",
+      "entry_removed": "This blind has been removed."
+    }
+  },
+  "selector": {
+    "close_direction": {
+      "options": {
+        "down": "Down",
+        "up": "Up"
+      }
+    },
+    "schedule_event": {
+      "fields": {
+        "time": {
+          "name": "Time",
+          "description": "In hours and minutes."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Every day if empty."
+        },
+        "tilt_position": {
+          "name": "Tilt position",
+          "description": "50% is horizontal. The slats are closed at both 0% and 100%."
+        },
+        "follow_sun": {
+          "name": "Follow the sun",
+          "description": "The time is when to move today. On other days, the blind moves when the sun is in the same place."
+        },
+        "gradual": {
+          "name": "Gradually",
+          "description": "Move so slowly that a full turn takes about 10 minutes."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "A disabled event stays on the blind but does not run."
+        }
+      }
+    },
+    "weekday": {
+      "options": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "calibration": {
+        "name": "Calibration"
+      },
+      "energy_savings_active": {
+        "name": "Energy savings active"
+      },
+      "low_voltage_lockout": {
+        "name": "Battery too low to move"
+      },
+      "schedule": {
+        "name": "Schedule running"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh"
+      }
+    },
+    "number": {
+      "energy_savings_position": {
+        "name": "Energy savings position"
+      },
+      "energy_savings_temperature": {
+        "name": "Energy savings temperature"
+      }
+    },
+    "sensor": {
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "last_contact": {
+        "name": "Last contact"
+      },
+      "light": {
+        "name": "Light"
+      },
+      "solar_voltage": {
+        "name": "Solar panel voltage"
+      },
+      "window_temperature": {
+        "name": "Window temperature"
+      }
+    },
+    "switch": {
+      "energy_savings": {
+        "name": "Energy savings"
+      },
+      "energy_savings_resume": {
+        "name": "Energy savings return to position"
+      }
+    }
+  },
+  "issues": {
+    "low_battery": {
+      "title": "Charge {name}",
+      "description": "The battery of {name} is almost empty. Until it is charged, Home Assistant checks this blind only once a day to save power."
+    },
+    "weak_signal": {
+      "title": "Weak signal from {name}",
+      "description": "Home Assistant often cannot reach {name}, or does not learn when it was moved by its cord or by a schedule. A Bluetooth proxy closer to this blind helps."
+    },
+    "passive_scanner": {
+      "title": "The position of {name} is not updated",
+      "description": "Only {scanner} can hear {name}, and it uses passive scanning. Blinds reveal their position only to active scans. Open the options of that adapter or proxy and set its scanning mode to Auto."
+    },
+    "old_settings": {
+      "title": "{name} has old settings",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{name} has old settings",
+            "description": "A schedule or energy savings that Home Assistant did not set is stored on {name}. It is not running at the moment, because the blind has lost power or its clock was never set.\n\nIf you keep it, the blind moves by itself again. Energy savings may move it right away.\n\nWhat should happen to these settings? If you delete them, also delete them in the MySmartBlinds app if you still use it, or it will bring them back.",
+            "menu_options": {
+              "keep": "Keep them and let them run",
+              "clear": "Delete them"
+            }
+          }
+        },
+        "abort": {
+          "not_loaded": "This blind is not loaded at the moment. Try again later."
+        }
+      }
+    },
+    "not_calibrated": {
+      "title": "{name} is not calibrated",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "{name} is not calibrated",
+            "description": "{name} does not know where its slats are open and closed, so it cannot move. Continue to calibrate it."
+          }
+        },
+        "abort": {
+          "calibration_started": "The calibration opens now. If it does not, open the settings of the integration and choose Configure for this blind.",
+          "not_loaded": "This blind is not loaded at the moment. Try again later."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "being_calibrated": {
+      "message": "{name} is being calibrated at the moment, so nothing was done."
+    },
+    "invalid_key": {
+      "message": "The stored key is damaged. Enter it again."
+    },
+    "key_rejected": {
+      "message": "{name} no longer accepts its key. It may have been reset. Home Assistant asks for a new one under Settings > Devices & services."
+    },
+    "low_voltage": {
+      "message": "The battery of {name} is too low to move it. Charge it first."
+    },
+    "move_failed": {
+      "message": "{name} did not reach its position: {error}."
+    },
+    "no_blinds": {
+      "message": "None of the targets is a blind of this integration."
+    },
+    "no_location": {
+      "message": "Events that follow the sun need the location of your home. Set it in Home Assistant under Settings > System > General."
+    },
+    "not_a_blind": {
+      "message": "This is not a blind of this integration: {entities}."
+    },
+    "not_calibrated": {
+      "message": "{name} cannot move until it has been calibrated. Open Settings > Repairs to do that."
+    },
+    "not_loaded": {
+      "message": "{entity} is not loaded, so nothing was done."
+    },
+    "not_saved": {
+      "message": "{name} did not confirm the change, so it may not have been saved: {error}."
+    },
+    "saved_but_off": {
+      "message": "The change is saved. However, {name} was reset, and its energy savings are off now. Switch them on again if you want to use them."
+    },
+    "saved_no_clock": {
+      "message": "{name} has saved the change, but does not act on it yet, because its clock could not be set. Home Assistant tries again later."
+    },
+    "saved_no_time": {
+      "message": "{name} has saved the change, but does not act on it yet, because Home Assistant does not know the right time for its clock. Set the location and time zone of your home."
+    },
+    "saved_question": {
+      "message": "{name} has saved the change, but does not act on it yet. First decide what should happen to its old settings, under Settings > Repairs."
+    },
+    "schedule_not_read": {
+      "message": "The connection to {name} was lost before its schedule was read. Try again."
+    },
+    "several_errors": {
+      "message": "Not every blind did this. {errors}"
+    },
+    "time_with_seconds": {
+      "message": "A blind only knows hours and minutes, so it cannot move at {time}."
+    },
+    "too_many_events": {
+      "message": "A blind stores at most {limit} events."
+    },
+    "too_many_runs": {
+      "message": "A blind moves at most {limit} times a week by itself, but these events need {count}."
+    },
+    "unexpected": {
+      "message": "Something unexpected went wrong with {name}. The Home Assistant log has the details."
+    },
+    "unknown_state": {
+      "message": "Home Assistant does not know this setting of {name} yet. Press Refresh first."
+    },
+    "unreachable": {
+      "message": "Could not reach {name}: {error}."
+    },
+    "unreadable_schedule": {
+      "message": "The schedule of {name} makes no sense: {error}."
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "name": "Get schedule",
+      "description": "Returns the schedule that is stored on a blind. The events can be changed and passed to Set schedule.",
+      "fields": {
+        "refresh": {
+          "name": "Refresh",
+          "description": "Connect to the blind first, to see changes that were just made in the app. Otherwise, this returns what the last check found."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Replaces the schedule that is stored on a blind. The blind runs it by itself, even while Home Assistant is off.",
+      "fields": {
+        "events": {
+          "name": "Events",
+          "description": "All events of the new schedule, up to 15. Use Clear schedule to remove all of them."
+        }
+      }
+    },
+    "clear_schedule": {
+      "name": "Clear schedule",
+      "description": "Deletes the schedule that is stored on a blind."
+    }
+  }
+}

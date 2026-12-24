@@ -1,0 +1,55 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "energy_savings_active": {
+        "default": "mdi:sun-thermometer-outline",
+        "state": {
+          "on": "mdi:sun-thermometer"
+        }
+      },
+      "schedule": {
+        "default": "mdi:calendar-blank",
+        "state": {
+          "on": "mdi:calendar-clock"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "number": {
+      "energy_savings_position": {
+        "default": "mdi:blinds-horizontal"
+      }
+    },
+    "sensor": {
+      "light": {
+        "default": "mdi:brightness-5"
+      }
+    },
+    "switch": {
+      "energy_savings": {
+        "default": "mdi:sun-thermometer-outline",
+        "state": {
+          "on": "mdi:sun-thermometer"
+        }
+      },
+      "energy_savings_resume": {
+        "default": "mdi:restore"
+      }
+    }
+  },
+  "services": {
+    "clear_schedule": {
+      "service": "mdi:calendar-remove"
+    },
+    "get_schedule": {
+      "service": "mdi:calendar-search"
+    },
+    "set_schedule": {
+      "service": "mdi:calendar-edit"
+    }
+  }
+}
