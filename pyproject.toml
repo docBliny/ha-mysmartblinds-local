@@ -17,6 +17,8 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
+# Home Assistant must be loaded before any other plugin imports httpx.
+addopts = "-p pytest_homeassistant"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["."]
