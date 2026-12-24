@@ -4,7 +4,7 @@
 
 A local Home Assistant integration for MySmartBlinds motors. It talks to each blind directly over Bluetooth, without a cloud service or a hub.
 
-- **Move blinds** from dashboards, automations and voice assistants, at any tilt from closed downwards to closed upwards
+- **Move blinds** from dashboards and automations, at any tilt from closed downwards to closed upwards
 - **See their position** without draining the batteries, also after a move by cord, by the app or by a schedule
 - **Watch** battery, temperature and charging, with a repair notice when a blind needs attention
 - **Set up** new blinds from pairing to calibration, or import the blinds that you use with the app
@@ -94,7 +94,28 @@ If the blind is in Home Assistant already, open its menu, choose **Reconfigure**
 
 Each blind is a cover with a tilt from 0% to 100%. It is open at 50% and closed at both ends: at 0% the edge of each slat that faces the room points down, and at 100% it points up. The options of each blind set which position **Open** uses and which way **Close** turns.
 
-**Actions.** `cover.open_cover`, `cover.close_cover` and `cover.toggle` do the same as the actions for the tilt. So automations that open or close several covers at once can include blinds, and voice assistants can use them too. For positions in between, use `cover.set_cover_tilt_position`.
+**Actions.** The blinds only tilt, so use the actions for the tilt:
+
+| Action | What it does |
+|---|---|
+| `cover.open_cover_tilt` | Opens the slats |
+| `cover.close_cover_tilt` | Closes the slats |
+| `cover.toggle_cover_tilt` | Closes open slats, and opens closed ones |
+| `cover.set_cover_tilt_position` | Tilts the slats to any position |
+
+The actions for raising and lowering, `cover.open_cover`, `cover.close_cover` and `cover.toggle`, do not work with these blinds. If an action names a blind together with other covers, the whole action fails, so give the blinds an action of their own. An action for a whole area leaves the blinds out.
+
+**Voice assistants and Apple Home.** Alexa can open, close and tilt the blinds. Assist and Google Assistant only know the actions for raising and lowering, so they cannot move them. Apple Home always shows the blinds as closed and only offers the tilt.
+
+**On a dashboard.** A tile card can show a slider and buttons for the tilt:
+
+```yaml
+type: tile
+entity: cover.kitchen
+features:
+  - type: cover-tilt-position
+  - type: cover-tilt
+```
 
 **When positions update.** A move from Home Assistant shows its result at once. Moves by cord, by app or by a schedule stored in the blind appear within about 20 minutes, without a connection. To check a blind right away, press **Refresh** on its device page or call the `homeassistant.update_entity` action.
 
@@ -249,7 +270,7 @@ triggers:
     event: sunset
     offset: "-00:30:00"
 actions:
-  - action: cover.close_cover
+  - action: cover.close_cover_tilt
     target:
       area_id: living_room
 ```

@@ -55,13 +55,9 @@ class BlindCover(BlindEntity, CoverEntity):
 
     _attr_name = None
     _attr_device_class = CoverDeviceClass.BLIND
-    # The slats only tilt. Opening and closing do the same, because an action for
-    # several covers fails for all of them if one does not support it, and because
-    # most voice assistants know nothing else.
+    # The slats tilt, but the blind cannot be raised or lowered.
     _attr_supported_features = (
-        CoverEntityFeature.OPEN
-        | CoverEntityFeature.CLOSE
-        | CoverEntityFeature.OPEN_TILT
+        CoverEntityFeature.OPEN_TILT
         | CoverEntityFeature.CLOSE_TILT
         | CoverEntityFeature.SET_TILT_POSITION
     )
@@ -127,21 +123,6 @@ class BlindCover(BlindEntity, CoverEntity):
     async def async_close_cover_tilt(self, **kwargs: Any) -> None:
         """Close the slats in the chosen direction."""
         await self.coordinator.async_move(self._close_position * 2)
-
-    @override
-    async def async_open_cover(self, **kwargs: Any) -> None:
-        """Open the slats."""
-        await self.async_open_cover_tilt()
-
-    @override
-    async def async_close_cover(self, **kwargs: Any) -> None:
-        """Close the slats."""
-        await self.async_close_cover_tilt()
-
-    @override
-    async def async_toggle(self, **kwargs: Any) -> None:
-        """Open or close the slats."""
-        await self.async_toggle_tilt()
 
     @override
     async def async_toggle_tilt(self, **kwargs: Any) -> None:

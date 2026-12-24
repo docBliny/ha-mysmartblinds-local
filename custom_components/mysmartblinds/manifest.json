@@ -20,5 +20,5 @@
   "issue_tracker": "https://github.com/docBliny/ha-mysmartblinds-local/issues",
   "loggers": ["custom_components.mysmartblinds"],
   "requirements": [],
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

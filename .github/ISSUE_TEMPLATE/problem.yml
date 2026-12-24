@@ -20,7 +20,7 @@ body:
     attributes:
       label: Versions
       description: Of the integration and of Home Assistant
-      placeholder: MySmartBlinds Local 0.7.0, Home Assistant 2026.12.3
+      placeholder: MySmartBlinds Local 0.8.0, Home Assistant 2026.12.3
     validations:
       required: true
   - type: dropdown

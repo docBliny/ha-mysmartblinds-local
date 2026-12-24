@@ -11,7 +11,7 @@ from bleak.exc import BleakError
 from homeassistant.components.cover import DOMAIN as COVER_DOMAIN
 from homeassistant.const import EVENT_STATE_CHANGED
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceNotSupported
 from homeassistant.helpers import entity_registry as er
 import pytest
 
@@ -96,7 +96,7 @@ async def test_registration(
         "closed_tilt_positions": [0, 100],
         "device_class": "blind",
         "friendly_name": "Kitchen",
-        "supported_features": 179,
+        "supported_features": 176,
     }
 
 
@@ -120,10 +120,6 @@ async def test_state(
         (30, CLOSE_DOWN, "open_cover_tilt", {}, 60),
         (50, CLOSE_DOWN, "close_cover_tilt", {}, 0),
         (50, CLOSE_UP, "close_cover_tilt", {}, 200),
-        # Existing automations and voice assistants use these.
-        (30, CLOSE_DOWN, "open_cover", {}, 60),
-        (50, CLOSE_DOWN, "close_cover", {}, 0),
-        (50, CLOSE_UP, "close_cover", {}, 200),
         (50, CLOSE_DOWN, "set_cover_tilt_position", {"tilt_position": 0}, 0),
         (50, CLOSE_DOWN, "set_cover_tilt_position", {"tilt_position": 73}, 146),
         (50, CLOSE_DOWN, "set_cover_tilt_position", {"tilt_position": 100}, 200),
@@ -146,17 +142,28 @@ async def test_services(
     assert tilt(hass) == angle // 2
 
 
-@pytest.mark.parametrize("service", ["toggle", "toggle_cover_tilt"])
+@pytest.mark.parametrize("service", ["open_cover", "close_cover", "toggle"])
+async def test_the_blind_only_tilts(
+    hass: HomeAssistant, client: AsyncMock, service: str
+) -> None:
+    """Actions for raising and lowering are refused and do not move the slats."""
+    await setup(hass, make_entry())
+    await _hear(hass, 0)
+    with pytest.raises(ServiceNotSupported):
+        await _call(hass, service)
+    client.move.assert_not_awaited()
+
+
 @pytest.mark.parametrize("angle", [0, 200])
 async def test_toggle_opens_from_both_ends(
-    hass: HomeAssistant, client: AsyncMock, angle: int, service: str
+    hass: HomeAssistant, client: AsyncMock, angle: int
 ) -> None:
     """Toggling must not turn a closed blind over to its other side."""
     await setup(hass, make_entry())
     await _hear(hass, angle)
-    await _call(hass, service)
+    await _call(hass, "toggle_cover_tilt")
     client.move.assert_awaited_once_with(100, USER_POLICY)
-    await _call(hass, service)
+    await _call(hass, "toggle_cover_tilt")
     client.move.assert_awaited_with(0, USER_POLICY)
 
 

@@ -73,7 +73,7 @@ A blind reveals its key only until it is paired. If the key is lost, only a rese
 |---|---|
 | One config entry for each blind | As in the Bluetooth integrations of Home Assistant. Each has its own key, options and repairs |
 | 0% is closed downwards, 50% open and 100% closed upwards | The scale of the blind, which closes at both ends |
-| Plain open and close work too | Otherwise, an action for several covers would fail for all of them if one is a blind |
+| Only the actions for the tilt | The blind cannot be raised or lowered, so the controls show only what it can do |
 | Schedules are actions, not entities | A blind replaces the whole table with each write |
 | No firmware updates | A failed one could ruin a blind, and nobody could repair it |
 
