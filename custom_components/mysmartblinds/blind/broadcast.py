@@ -31,8 +31,9 @@ class _Source:
 class BroadcastFilter:
     """Extracts what is certainly current from the packets of one blind."""
 
-    def __init__(self) -> None:
+    def __init__(self, address: str) -> None:
         """Start without any history."""
+        self._address = address
         self._sources: dict[str, _Source] = {}
 
     def interrupt(self) -> None:
@@ -58,7 +59,7 @@ class BroadcastFilter:
         if raw is not None:
             # The packet itself, before merging.
             service_data = parse_advertisement_data_bytes(raw)[2].get(SERVICE_DATA_UUID)
-            return decode_advertisement(service_data or b"")
+            return decode_advertisement(service_data or b"", self._address)
 
         source = self._sources.setdefault(source_id, _Source())
         if not active:
@@ -67,7 +68,7 @@ class BroadcastFilter:
             # After a gap, this may be another scan than before.
             source.active_since = time
         source.last_heard = time
-        advertisement = decode_advertisement(service_data or b"")
+        advertisement = decode_advertisement(service_data or b"", self._address)
         if advertisement is None:
             return None
         previous, source.latest = source.latest, advertisement

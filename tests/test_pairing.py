@@ -24,7 +24,11 @@ from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.mysmartblinds import keys, pairing
 from custom_components.mysmartblinds.blind.client import BlindClient
-from custom_components.mysmartblinds.blind.const import CHAR_SCHEDULE, StatusFlag
+from custom_components.mysmartblinds.blind.const import (
+    CHAR_SCHEDULE,
+    LOCAL_NAME,
+    StatusFlag,
+)
 from custom_components.mysmartblinds.blind.exceptions import (
     BlindAuthError,
     BlindBusyError,
@@ -217,6 +221,22 @@ async def test_what_counts_as_a_pull(
     assert result["step_id"] == "new_blind"
 
 
+async def test_pull_of_another_blind(
+    hass: HomeAssistant, new_blind: SimulatedBlind
+) -> None:
+    """A scanner may attribute it to the wrong one, which must not be paired."""
+    result = await _start(hass)
+    packet = raw_packet(37, OTHER_ADDRESS, paired=False, pulled=True)
+    broadcast(hass, 37, raw=packet, paired=False, data_of=OTHER_ADDRESS)
+    await _run_tasks()
+    result = await hass.config_entries.flow.async_configure(result["flow_id"])
+    assert result["type"] is FlowResultType.SHOW_PROGRESS
+    _pull(hass, OTHER_ADDRESS)
+    result = await _next(hass, result)
+    assert result["description_placeholders"] is not None
+    assert result["description_placeholders"][CONF_ADDRESS] == OTHER_ADDRESS
+
+
 async def test_pull_heard_by_an_adapter(
     hass: HomeAssistant, new_blind: SimulatedBlind
 ) -> None:
@@ -252,6 +272,34 @@ async def test_blind_of_a_neighbour(
     result = await _next(hass, result)
     assert result["description_placeholders"] is not None
     assert result["description_placeholders"][CONF_ADDRESS] == ADDRESS
+
+
+@pytest.mark.parametrize(
+    ("name", "data_of", "is_offered"),
+    [
+        ("Remote", OTHER_ADDRESS, False),
+        (None, OTHER_ADDRESS, False),
+        # Its own data, or its name, shows that it is a blind.
+        (None, ADDRESS, True),
+        (LOCAL_NAME, OTHER_ADDRESS, True),
+    ],
+)
+async def test_what_is_discovered(
+    hass: HomeAssistant,
+    new_blind: SimulatedBlind,
+    name: str | None,
+    data_of: str,
+    is_offered: bool,
+) -> None:
+    """A scanner may attribute the scan response of a blind to another device."""
+    broadcast(hass, 37, name=name, data_of=data_of)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert len(_flows(hass)) == is_offered
+    # A blind that was turned away is offered as soon as its name is heard.
+    broadcast(hass, 37, data_of=data_of)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    (flow,) = _flows(hass)
+    assert flow["step_id"] == "discovered"
 
 
 async def test_nobody_pulls(hass: HomeAssistant, new_blind: SimulatedBlind) -> None:

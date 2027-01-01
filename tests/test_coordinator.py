@@ -43,6 +43,7 @@ from custom_components.mysmartblinds.models import BlindData
 
 from .helpers import (
     ENTITY,
+    OTHER_ADDRESS,
     READY,
     VERSION,
     bluetooth_device,
@@ -530,6 +531,20 @@ async def test_cord_moves_appear_without_connecting(
         await hass.async_block_till_done()
         assert tilt(hass) == expected
     client.read.assert_not_called()
+
+
+async def test_position_of_another_blind_is_ignored(
+    hass: HomeAssistant, client: AsyncMock
+) -> None:
+    """A scanner may attribute the scan response of one blind to another."""
+    await setup(hass, make_entry())
+    broadcast(hass, None, raw=raw_packet(99))
+    broadcast(hass, 0, raw=raw_packet(0, OTHER_ADDRESS), data_of=OTHER_ADDRESS)
+    await hass.async_block_till_done()
+    assert tilt(hass) == 50
+    broadcast(hass, None, raw=raw_packet(199))
+    await hass.async_block_till_done()
+    assert tilt(hass) == 100
 
 
 @pytest.mark.parametrize(

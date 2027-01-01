@@ -183,7 +183,7 @@ class BlindCoordinator(DataUpdateCoordinator[BlindData]):
         self._command: object | None = None
         self.calibration: Calibration | None = None
         self._store = storage(hass, entry)
-        self._broadcasts = BroadcastFilter()
+        self._broadcasts = BroadcastFilter(self.address)
         self._heard = False
         self._running = 0
         self._failures = 0

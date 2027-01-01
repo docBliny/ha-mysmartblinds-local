@@ -20,6 +20,7 @@ A restart or reload never causes a connection. An overdue check waits for a rand
 - **After a move by Home Assistant**, the position comes from the "stopped" report of the blind, on the same connection. The broadcast is not proof, because a blind broadcasts the requested angle as soon as it receives it.
 - **After any other move**, it comes from broadcasts. A blind refreshes them every 15 minutes, and Home Assistant scans actively for 30 seconds every 5 minutes, so this takes up to 20 minutes.
 - **Only fresh packets count.** Home Assistant merges old scan responses into new packets, so an old angle can look new. The coordinator therefore looks into the raw data of each packet. A local adapter provides none, so there the angle must have changed, or the adapter must have been scanning actively for a while.
+- **Only the blind's own broadcasts count.** A scanner sometimes attributes the scan response of a blind to another device. The response contains the address of the blind, so it is ignored if that is not the sender. A device that was discovered only because of such a response is not offered as a blind.
 
 ## Layers
 

@@ -50,7 +50,7 @@ import probatio
 from .blind.calibration import Calibration, Position, SaveResult
 from .blind.client import USER_POLICY, BlindClient
 from .blind.codecs import decode_advertisement
-from .blind.const import SERVICE_DATA_UUID, StatusFlag
+from .blind.const import LOCAL_NAME, SERVICE_DATA_UUID, StatusFlag
 from .blind.exceptions import (
     BlindAuthError,
     BlindBusyError,
@@ -586,6 +586,14 @@ class BlindConfigFlow(ConfigFlow, domain=DOMAIN):
         self, discovery_info: BluetoothServiceInfoBleak
     ) -> ConfigFlowResult:
         """Handle a blind that was heard."""
+        data = discovery_info.service_data.get(SERVICE_DATA_UUID)
+        if (
+            data is not None
+            and decode_advertisement(data, discovery_info.address) is None
+            and discovery_info.name != LOCAL_NAME
+        ):
+            # The scanner mixed the scan response of a blind into another device.
+            return self.async_abort(reason="not_a_blind")
         await self.async_set_unique_id(discovery_info.address)
         self._abort_if_unique_id_configured()
         self._address = self._discovered = discovery_info.address
@@ -610,7 +618,7 @@ class BlindConfigFlow(ConfigFlow, domain=DOMAIN):
         # The first packet often does not tell whether the blind is paired.
         info = async_last_service_info(self.hass, self._address, connectable=False)
         advertisement = info and decode_advertisement(
-            info.service_data.get(SERVICE_DATA_UUID, b"")
+            info.service_data.get(SERVICE_DATA_UUID, b""), self._address
         )
         options = ["pair", "enter_key", "reset_help"]
         if advertisement:

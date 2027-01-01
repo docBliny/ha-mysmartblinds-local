@@ -194,16 +194,21 @@ def broadcast(
     at: float | None = None,
     address: str = ADDRESS,
     paired: bool = True,
+    name: str | None = LOCAL_NAME,
+    data_of: str | None = None,
 ) -> None:
-    """Receive a packet, with service data that may be older than the packet."""
+    """Receive a packet, with service data that may be older than the packet.
+
+    A scanner may also have mixed in the data of another blind.
+    """
     data = {}
     if angle is not None:
-        data[SERVICE_DATA_UUID] = service_data(angle, address, paired=paired)
+        data[SERVICE_DATA_UUID] = service_data(angle, data_of or address, paired=paired)
     inject_advertisement_with_time_and_source_connectable(
         hass,
-        generate_ble_device(address, LOCAL_NAME, {}),
+        generate_ble_device(address, name, {}),
         generate_advertisement_data(
-            local_name=LOCAL_NAME, service_data=data, service_uuids=[SERVICE_UUID]
+            local_name=name, service_data=data, service_uuids=[SERVICE_UUID]
         ),
         monotonic_time_coarse() if at is None else at,
         "local",

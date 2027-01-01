@@ -54,13 +54,17 @@ def require_length(data: bytes, length: int, what: str) -> None:
         raise BlindDataError(f"{what} has {len(data)} bytes instead of {length}")
 
 
-def decode_advertisement(service_data: bytes) -> Advertisement | None:
-    """Decode broadcast service data, or return None if it is not a blind's."""
+def decode_advertisement(service_data: bytes, address: str) -> Advertisement | None:
+    """Decode broadcast service data, or return None if it is not from this blind.
+
+    Scanners sometimes attribute the scan response of a blind to another device.
+    """
     if len(service_data) != ADDRESS_LENGTH + 2:
+        return None
+    if service_data[:ADDRESS_LENGTH][::-1].hex(":").upper() != address:
         return None
     flags, angle = service_data[ADDRESS_LENGTH:]
     return Advertisement(
-        address=service_data[:ADDRESS_LENGTH][::-1].hex(":").upper(),
         paired=bool(flags & _ADVERT_PAIRED),
         cord_pulled=bool(flags & _ADVERT_PULLED),
         angle=angle if angle <= ANGLE_CLOSED_UP else None,

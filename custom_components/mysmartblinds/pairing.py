@@ -97,7 +97,7 @@ async def async_wait_for_pull(
     @callback
     def watch(found: str) -> None:
         """Listen to every packet of a blind, as on_blind only gets changes."""
-        filters[found] = BroadcastFilter()
+        filters[found] = BroadcastFilter(found)
         cancels.append(
             bluetooth.async_register_advertisement_callback(hass, on_packet, found)
         )

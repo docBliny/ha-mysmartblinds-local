@@ -27,7 +27,6 @@ class Advertisement:
     motor reports, so it never proves that a commanded move happened.
     """
 
-    address: str
     paired: bool
     cord_pulled: bool
     angle: int | None

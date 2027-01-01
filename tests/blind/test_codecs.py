@@ -67,19 +67,21 @@ def test_manifest_version_matches_project() -> None:
 def test_advertisement(
     data: str, paired: bool, pulled: bool, angle: int | None
 ) -> None:
-    """The address is stored in reverse."""
-    advertisement = codecs.decode_advertisement(bytes.fromhex(data))
+    """The address is stored in reverse, and has to be that of the blind."""
+    advertisement = codecs.decode_advertisement(
+        bytes.fromhex(data), "11:22:33:44:55:66"
+    )
     assert advertisement is not None
-    assert advertisement.address == "11:22:33:44:55:66"
     assert advertisement.paired is paired
     assert advertisement.cord_pulled is pulled
     assert advertisement.angle == angle
+    assert codecs.decode_advertisement(bytes.fromhex(data), "11:22:33:44:55:67") is None
 
 
 @pytest.mark.parametrize("length", [0, 7, 9])
 def test_advertisement_of_something_else(length: int) -> None:
     """Other lengths are not a blind's."""
-    assert codecs.decode_advertisement(bytes(length)) is None
+    assert codecs.decode_advertisement(bytes(length), "00:00:00:00:00:00") is None
 
 
 @pytest.mark.parametrize("angle", [0, 1, 100, 200])
